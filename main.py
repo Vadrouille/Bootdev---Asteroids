@@ -16,6 +16,11 @@ def main():
     clock = pygame.time.Clock() #Time Management
     dt = 0.0
 
+    #Group organisation
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     #Player Creation
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     while True: #Game loop
@@ -23,9 +28,11 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        player.update(dt)
+        for sprite in updatable: #Updating
+            sprite.update(dt)
         screen.fill("black")
-        player.draw(screen)
+        for sprite in drawable: #Drawin
+            sprite.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 
