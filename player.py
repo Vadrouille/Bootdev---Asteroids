@@ -1,4 +1,7 @@
 
+from operator import truediv
+from turtle import position
+
 import pygame
 
 from circleshape import CircleShape
@@ -42,3 +45,6 @@ class Player(CircleShape):
         rotated_vector = unit_vector.rotate(self.rotation)
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
+
+    def collides_with(self, other) -> bool:
+        return pygame.math.Vector2.distance_to(self.position, other.position) <= self.radius + other.radius
