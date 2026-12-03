@@ -5,7 +5,14 @@ from turtle import position
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import (
+    LINE_WIDTH,
+    PLAYER_RADIUS,
+    PLAYER_SHOOT_SPEED,
+    PLAYER_SPEED,
+    PLAYER_TURN_SPEED,
+)
+from shot import Shot
 
 
 class Player(CircleShape):
@@ -39,6 +46,8 @@ class Player(CircleShape):
              self.move(-dt)
         if keys[pygame.K_z]:
              self.move(dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
 
     def move(self, dt: float) -> None:
         unit_vector = pygame.Vector2(0, 1)
@@ -48,3 +57,7 @@ class Player(CircleShape):
 
     def collides_with(self, other) -> bool:
         return pygame.math.Vector2.distance_to(self.position, other.position) <= self.radius + other.radius
+
+    def shoot (self) -> None:
+        shot = Shot(self.position[0], self.position[1])
+        shot.velocity = pygame.Vector2(0,1).rotate(self.rotation)*PLAYER_SHOOT_SPEED
