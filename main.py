@@ -50,12 +50,18 @@ def main():
         screen.fill("black")
         for sprite in drawable: #Drawing
             sprite.draw(screen)
-        for object in asteroids:
-            if player.collides_with(object):
+        for asteroid in asteroids:
+            if player.collides_with(asteroid): #Player dies if hit by a asteroid
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-        pygame.display.flip()
+            for shot in shots: #Checking if asteroids get hit by shots
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot") #Destroying asteroids
+                    shot.kill()
+                    asteroid.kill()
+
+        pygame.display.flip()# screen refreshment
         dt = clock.tick(60) / 1000
 
 if __name__ == "__main__":

@@ -58,9 +58,6 @@ class Player(CircleShape):
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
 
-    def collides_with(self, other) -> bool:
-        return pygame.math.Vector2.distance_to(self.position, other.position) <= self.radius + other.radius
-
     def shoot (self) -> None:
         if self.shoot_timer > 0:
             return
