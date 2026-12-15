@@ -59,7 +59,7 @@ def main():
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot") #Destroying asteroids
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         pygame.display.flip()# screen refreshment
         dt = clock.tick(60) / 1000
